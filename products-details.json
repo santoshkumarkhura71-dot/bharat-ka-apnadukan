@@ -1,1 +1,8 @@
-a kya bolti tu
+[
+  {
+    "image": "product-1.jpg",
+    "name": "photo frame",
+    "size": "12x18 inch",
+    "price": 499
+  }
+]
