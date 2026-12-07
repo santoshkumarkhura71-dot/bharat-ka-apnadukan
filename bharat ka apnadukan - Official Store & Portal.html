@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bharat ka apnadukan | Apna Bharosa, Apni Dukan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans for Indian scripts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- QRCode.js for genuine client-side scannable UPI QR Code generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Theme CSS Variables for Multiple Colours Changing Mode */
+    :root, [data-theme="saffron"] {
+      --bg-primary: #fffdf9;
+      --bg-secondary: #fff7ed;
+      --bg-card: #ffffff;
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --accent-primary: #ea580c;
+      --accent-primary-hover: #c2410c;
+      --accent-secondary: #15803d;
+      --accent-soft: #ffedd5;
+      --border-color: #fed7aa;
+      --header-bg: rgba(255, 253, 249, 0.92);
+    }
+
+    [data-theme="indigo"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #eef2ff;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-primary: #4338ca;
+      --accent-primary-hover: #3730a3;
+      --accent-secondary: #0284c7;
+      --accent-soft: #e0e7ff;
+      --border-color: #c7d2fe;
+      --header-bg: rgba(248, 250, 252, 0.92);
+    }
+
+    [data-theme="terracotta"] {
+      --bg-primary: #fdf8f6;
+      --bg-secondary: #f9ebe6;
+      --bg-card: #ffffff;
+      --text-primary: #291d18;
+      --text-secondary: #6b5349;
+      --accent-primary: #b91c1c;
+      --accent-primary-hover: #991b1b;
+      --accent-secondary: #b45309;
+      --accent-soft: #fee2e2;
+      --border-color: #fecaca;
+      --header-bg: rgba(253, 248, 246, 0.92);
+    }
+
+    [data-theme="emerald"] {
+      --bg-primary: #f6fdf9;
+      --bg-secondary: #ecfdf5;
+      --bg-card: #ffffff;
+      --text-primary: #064e3b;
+      --text-secondary: #374151;
+      --accent-primary: #059669;
+      --accent-primary-hover: #047857;
+      --accent-secondary: #d97706;
+      --accent-soft: #d1fae5;
+      --border-color: #a7f3d0;
+      --header-bg: rgba(246, 253, 249, 0.92);
+    }
+
+    [data-theme="midnight"] {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --accent-primary: #f59e0b;
+      --accent-primary-hover: #d97706;
+      --accent-secondary: #10b981;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --border-color: #334155;
+      --header-bg: rgba(11, 17, 32, 0.92);
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Telugu', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .themed-bg-primary { background-color: var(--bg-primary); }
+    .themed-bg-secondary { background-color: var(--bg-secondary); }
+    .themed-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+    .themed-text-primary { color: var(--text-primary); }
+    .themed-text-secondary { color: var(--text-secondary); }
+    .themed-accent-bg { background-color: var(--accent-primary); color: #ffffff; }
+    .themed-accent-bg:hover { background-color: var(--accent-primary-hover); }
+    .themed-accent-text { color: var(--accent-primary); }
+    .themed-accent-soft { background-color: var(--accent-soft); color: var(--accent-primary); }
+    .themed-border { border-color: var(--border-color); }
+    .themed-header {
+      background-color: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 9999px; }
+
+    /* Subtle pulse for live repo badge */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+    .live-dot { animation: pulseDot 2s infinite; }
+
+    /* QR Code container styling */
+    #upi-qr-container img, #upi-qr-container canvas {
+      margin: 0 auto;
+      border-radius: 12px;
+      padding: 10px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body data-theme="saffron" class="min-h-screen flex flex-col">
+
+  <!-- Top Accessibility & Utility Bar -->
+  <div class="themed-bg-secondary border-b themed-border py-2 px-3 sm:px-6 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Left: Language Switcher + Zoom Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Multi-Language Selector -->
+        <div class="flex items-center gap-1.5 themed-card px-2.5 py-1 rounded-full shadow-sm">
+          <i data-lucide="languages" class="w-3.5 h-3.5 themed-accent-text"></i>
+          <label for="lang-select" class="sr-only">Language</label>
+          <select id="lang-select" onchange="changeLanguage(this.value)" class="bg-transparent font-semibold themed-text-primary focus:outline-none cursor-pointer text-xs sm:text-sm">
+            <option value="en" class="text-slate-900">English</option>
+            <option value="hi" class="text-slate-900">हिन्दी (Hindi)</option>
+            <option value="or" class="text-slate-900">ଓଡ଼ିଆ (Odia)</option>
+            <option value="bn" class="text-slate-900">বাংলা (Bengali)</option>
+            <option value="ta" class="text-slate-900">தமிழ் (Tamil)</option>
+            <option value="te" class="text-slate-900">తెలుగు (Telugu)</option>
+          </select>
+        </div>
+
+        <!-- Zoom In / Zoom Out Controls -->
+        <div class="flex items-center gap-1 themed-card px-2 py-1 rounded-full shadow-sm" role="group" aria-label="Text Zoom Controls">
+          <button onclick="adjustZoom(-10)" title="Zoom Out" class="px-2 py-0.5 rounded-full hover:opacity-80 font-bold themed-accent-soft transition">A-</button>
+          <button onclick="resetZoom()" id="zoom-indicator" title="Reset Zoom" class="px-1.5 py-0.5 font-semibold text-xs themed-text-primary">100%</button>
+          <button onclick="adjustZoom(10)" title="Zoom In" class="px-2 py-0.5 rounded-full hover:opacity-80 font-bold themed-accent-soft transition">A+</button>
+        </div>
+      </div>
+
+      <!-- Center/Right: Text-to-Speech Controls + Multiple Color Themes -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Text-to-Speech (TTS) Bar -->
+        <div class="flex items-center gap-1 themed-card px-2.5 py-1 rounded-full shadow-sm">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 themed-accent-text"></i>
+          <span class="hidden md:inline font-medium text-xs themed-text-secondary mr-1" data-i18n="tts_label">Listen:</span>
+          <button onclick="speakCurrentPage()" id="tts-play-btn" class="px-2 py-0.5 rounded-full themed-accent-bg text-xs font-semibold flex items-center gap-1 transition">
+            <span data-i18n="tts_read">Read Page</span>
+          </button>
+          <button onclick="togglePauseTTS()" id="tts-pause-btn" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-xs font-semibold">Pause</button>
+          <button onclick="stopTTS()" id="tts-stop-btn" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-xs font-semibold">Stop</button>
+        </div>
+
+        <!-- Multiple Colours Changing Mode Selector -->
+        <div class="flex items-center gap-1.5 themed-card px-2.5 py-1 rounded-full shadow-sm" title="Switch Colour Theme">
+          <i data-lucide="palette" class="w-3.5 h-3.5 themed-accent-text"></i>
+          <button onclick="setTheme('saffron')" aria-label="Saffron Theme" class="w-4 h-4 rounded-full bg-orange-600 ring-2 ring-offset-1 ring-orange-400 transition transform hover:scale-110" title="Saffron & Emerald"></button>
+          <button onclick="setTheme('indigo')" aria-label="Royal Indigo Theme" class="w-4 h-4 rounded-full bg-indigo-700 ring-1 ring-indigo-400 transition transform hover:scale-110" title="Royal Indigo"></button>
+          <button onclick="setTheme('terracotta')" aria-label="Terracotta Theme" class="w-4 h-4 rounded-full bg-red-700 ring-1 ring-red-400 transition transform hover:scale-110" title="Terracotta Warmth"></button>
+          <button onclick="setTheme('emerald')" aria-label="Forest Emerald Theme" class="w-4 h-4 rounded-full bg-emerald-600 ring-1 ring-emerald-400 transition transform hover:scale-110" title="Forest Emerald"></button>
+          <button onclick="setTheme('midnight')" aria-label="Midnight Dark Mode" class="w-4 h-4 rounded-full bg-slate-900 border border-amber-400 transition transform hover:scale-110" title="Midnight Dark Mode"></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Main Sticky Header & Custom SVG Brand Logo -->
+  <header class="sticky top-0 z-40 themed-header shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      
+      <!-- Original Brand Logo (Custom SVG + Wordmark) -->
+      <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shadow-md transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, #ea580c 0%, #f59e0b 50%, #15803d 100%);">
+          <!-- 100% Original SVG Emblem: Storefront Arch + Shopping Bag + Ashoka-inspired Spark -->
+          <svg viewBox="0 0 64 64" class="w-8 h-8 sm:w-9 sm:h-9 text-white" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 24C12 16.268 18.268 10 26 10H38C45.732 10 52 16.268 52 24V27H12V24Z" fill="white" fill-opacity="0.25"/>
+            <path d="M16 26H48L51 50C51.3 52.4 49.4 54.5 47 54.5H17C14.6 54.5 12.7 52.4 13 50L16 26Z" stroke="white" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M24 26V21C24 16.5817 27.5817 13 32 13C36.4183 13 40 16.5817 40 21V26" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="32" cy="40" r="5.5" stroke="white" stroke-width="2.5"/>
+            <path d="M32 32V34.5M32 45.5V48M24 40H26.5M37.5 40H40" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-lg sm:text-xl font-extrabold tracking-tight leading-none themed-text-primary">
+            bharat ka <span class="themed-accent-text">apnadukan</span>
+          </span>
+          <span class="block text-[11px] sm:text-xs font-medium themed-text-secondary mt-0.5">
+            Swadeshi Trust • Direct WhatsApp & UPI Store
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2 font-semibold text-sm">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-xl transition" data-i18n="nav_home">Home</button>
+        <button onclick="navigateTo('products')" data-nav="products" class="nav-btn px-3 py-2 rounded-xl transition" data-i18n="nav_products">Products</button>
+        <button onclick="navigateTo('media')" data-nav="media" class="nav-btn px-3 py-2 rounded-xl transition" data-i18n="nav_media">Media & Videos</button>
+        <button onclick="navigateTo('articles')" data-nav="articles" class="nav-btn px-3 py-2 rounded-xl transition" data-i18n="nav_articles">Articles</button>
+        <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-3 py-2 rounded-xl transition" data-i18n="nav_about">About Us</button>
+        <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn px-3 py-2 rounded-xl transition" data-i18n="nav_contact">Contact Us</button>
+        <button onclick="navigateTo('feedback')" data-nav="feedback" class="nav-btn px-3 py-2 rounded-xl transition" data-i18n="nav_feedback">Feedback</button>
+      </nav>
+
+      <!-- Action Buttons: Social Share, Cart/Payment, Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <!-- Quick Share Button -->
+        <button onclick="shareContent('bharat ka apnadukan', 'Shop authentic products directly from bharat ka apnadukan!', window.location.href)" class="p-2.5 rounded-xl themed-card hover:opacity-80 transition" title="Share Website" aria-label="Share Website">
+          <i data-lucide="share-2" class="w-4 h-4 themed-accent-text"></i>
+        </button>
+
+        <!-- Cart / UPI Payment Button -->
+        <button onclick="openCheckoutModal()" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl themed-accent-bg font-bold text-sm shadow-md transition">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline" data-i18n="btn_cart">Bag / Pay</span>
+          <span id="cart-badge" class="bg-white text-slate-900 text-xs font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl themed-card" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5 themed-text-primary"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden themed-bg-primary border-t themed-border px-4 py-4 space-y-2 shadow-xl">
+      <div class="grid grid-cols-2 gap-2 font-semibold text-sm">
+        <button onclick="navigateTo('home'); toggleMobileMenu();" class="p-3 rounded-xl themed-card text-left flex items-center gap-2"><i data-lucide="home" class="w-4 h-4 themed-accent-text"></i> <span data-i18n="nav_home">Home</span></button>
+        <button onclick="navigateTo('products'); toggleMobileMenu();" class="p-3 rounded-xl themed-card text-left flex items-center gap-2"><i data-lucide="package" class="w-4 h-4 themed-accent-text"></i> <span data-i18n="nav_products">Products</span></button>
+        <button onclick="navigateTo('media'); toggleMobileMenu();" class="p-3 rounded-xl themed-card text-left flex items-center gap-2"><i data-lucide="play-circle" class="w-4 h-4 themed-accent-text"></i> <span data-i18n="nav_media">Media & Videos</span></button>
+        <button onclick="navigateTo('articles'); toggleMobileMenu();" class="p-3 rounded-xl themed-card text-left flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 themed-accent-text"></i> <span data-i18n="nav_articles">Articles</span></button>
+        <button onclick="navigateTo('about'); toggleMobileMenu();" class="p-3 rounded-xl themed-card text-left flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 themed-accent-text"></i> <span data-i18n="nav_about">About Us</span></button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu();" class="p-3 rounded-xl themed-card text-left flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 themed-accent-text"></i> <span data-i18n="nav_contact">Contact Us</span></button>
+        <button onclick="navigateTo('feedback'); toggleMobileMenu();" class="p-3 rounded-xl themed-card text-left flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4 themed-accent-text"></i> <span data-i18n="nav_feedback">Feedback</span></button>
+        <button onclick="openCheckoutModal(); toggleMobileMenu();" class="p-3 rounded-xl themed-accent-bg text-left flex items-center gap-2"><i data-lucide="qr-code" class="w-4 h-4"></i> <span>UPI Payment</span></button>
+      </div>
+      <div class="pt-2 border-t themed-border flex justify-between text-xs themed-text-secondary">
+        <button onclick="navigateTo('privacy'); toggleMobileMenu();" class="underline" data-i18n="nav_privacy">Privacy Policy</button>
+        <button onclick="navigateTo('terms'); toggleMobileMenu();" class="underline" data-i18n="nav_terms">Terms & Conditions</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm themed-card shadow-2xl rounded-2xl p-4 border-l-4 border-emerald-500 transition-all">
+    <div class="flex items-start gap-3">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+      <div class="text-sm font-medium themed-text-primary" id="toast-message">Notification</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT AREA (Dynamic Views + TTS Target) -->
+  <main id="main-readable-content" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== 1. HOMEPAGE ==================== -->
+    <section id="page-home" class="page-section space-y-12">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl p-6 sm:p-10 lg:p-12 themed-card shadow-lg relative overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full themed-accent-soft text-xs sm:text-sm font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+              <span data-i18n="hero_badge">Live Connected to Official GitHub Storefront</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight themed-text-primary">
+              <span data-i18n="hero_title_1">Welcome to</span> <span class="themed-accent-text">bharat ka apnadukan</span>
+            </h1>
+            <p class="text-base sm:text-lg themed-text-secondary leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+              Your trusted Indian digital marketplace. Browse verified products synced directly from our live catalog, pay seamlessly via UPI QR code, and confirm your order instantaneously on WhatsApp.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="navigateTo('products')" class="px-6 py-3.5 rounded-2xl themed-accent-bg font-bold text-sm sm:text-base shadow-lg flex items-center gap-2 transition transform hover:-translate-y-0.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <span data-i18n="hero_cta_shop">Explore Live Products</span>
+              </button>
+              <button onclick="openCheckoutModal()" class="px-6 py-3.5 rounded-2xl themed-card font-bold text-sm sm:text-base flex items-center gap-2 hover:opacity-90 transition">
+                <i data-lucide="qr-code" class="w-5 h-5 themed-accent-text"></i>
+                <span data-i18n="hero_cta_pay">Scan UPI QR</span>
+              </button>
+              <a href="https://wa.me/919692545966?text=Namaste%20bharat%20ka%20apnadukan!%20I%20would%20like%20to%20enquire%20about%20your%20products." target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base flex items-center gap-2 shadow-md transition">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>WhatsApp: 9692545966</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Card: Trust Highlights & Social Channels -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-6 rounded-2xl themed-bg-secondary border themed-border space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm uppercase tracking-wider themed-accent-text">Direct Store Highlights</span>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">100% Verified</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="p-3.5 rounded-xl themed-card">
+                  <i data-lucide="database" class="w-5 h-5 themed-accent-text mb-1.5"></i>
+                  <div class="font-bold themed-text-primary">Auto-Synced</div>
+                  <div class="text-xs themed-text-secondary">Real-time GitHub JSON & media updates</div>
+                </div>
+                <div class="p-3.5 rounded-xl themed-card">
+                  <i data-lucide="qr-code" class="w-5 h-5 text-emerald-600 mb-1.5"></i>
+                  <div class="font-bold themed-text-primary">Instant UPI</div>
+                  <div class="text-xs themed-text-secondary">9692545966-s792@ybl</div>
+                </div>
+                <div class="p-3.5 rounded-xl themed-card">
+                  <i data-lucide="send" class="w-5 h-5 text-sky-600 mb-1.5"></i>
+                  <div class="font-bold themed-text-primary">WhatsApp Order</div>
+                  <div class="text-xs themed-text-secondary">Direct chat checkout with full details</div>
+                </div>
+                <div class="p-3.5 rounded-xl themed-card">
+                  <i data-lucide="volume-2" class="w-5 h-5 text-purple-600 mb-1.5"></i>
+                  <div class="font-bold themed-text-primary">6 Languages + TTS</div>
+                  <div class="text-xs themed-text-secondary">Voice reader & zoom accessibility</div>
+                </div>
+              </div>
+
+              <!-- Official Social Channels Banner -->
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t themed-border">
+                <span class="text-xs font-bold themed-text-secondary">Follow Our Official Channels:</span>
+                <div class="flex items-center gap-2">
+                  <a href="https://www.instagram.com/judestheer?jplx=cHU3dzFqaHN1MDFj" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white text-xs font-bold shadow-sm hover:opacity-90">
+                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+                  </a>
+                  <a href="https://youtube.com/@death200pain?si=cR7xh7ETpr3AQY1o" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold shadow-sm hover:bg-red-700">
+                    <i data-lucide="youtube" class="w-3.5 h-3.5"></i> YouTube
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Live Products Preview on Homepage -->
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold themed-text-primary" data-i18n="featured_products_title">Featured Store Products</h2>
+            <p class="text-sm themed-text-secondary">Fetched live from <code class="text-xs px-1.5 py-0.5 rounded themed-accent-soft">santoshkumarkhura71-dot.github.io/bharat-ka-apnadukan/</code></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="fetchRepoData(true)" class="px-4 py-2 rounded-xl themed-card text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:opacity-80">
+              <i data-lucide="refresh-cw" class="w-4 h-4 themed-accent-text"></i> Sync GitHub
+            </button>
+            <button onclick="navigateTo('products')" class="px-4 py-2 rounded-xl themed-accent-bg text-xs sm:text-sm font-bold">
+              View All Products &rarr;
+            </button>
+          </div>
+        </div>
+        <div id="home-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <!-- Featured Articles Preview -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold themed-text-primary" data-i18n="featured_articles_title">Latest Articles & Buyer Guides</h2>
+            <p class="text-sm themed-text-secondary">Insights on smart online shopping, quality craftsmanship, and digital India</p>
+          </div>
+          <button onclick="navigateTo('articles')" class="px-4 py-2 rounded-xl themed-card text-xs sm:text-sm font-bold themed-accent-text">Read All &rarr;</button>
+        </div>
+        <div id="home-articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PRODUCTS PAGE (LIVE GITHUB DB) ==================== -->
+    <section id="page-products" class="page-section hidden space-y-8">
+      <div class="rounded-3xl p-6 sm:p-8 themed-card shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider themed-accent-text mb-1">
+            <i data-lucide="database" class="w-4 h-4"></i> Live GitHub Repository Storage
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold themed-text-primary" data-i18n="products_page_title">Our Products Catalog</h1>
+          <p class="text-sm themed-text-secondary mt-1">
+            Automatically synced with <span class="font-semibold">products-details.json</span> & product images from your GitHub repository. Any new products added in the future appear here automatically.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="repo-sync-status" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800">Connecting...</span>
+          <button onclick="fetchRepoData(true)" class="px-4 py-2.5 rounded-xl themed-accent-bg font-bold text-sm flex items-center gap-2 shadow">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh Catalog
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Variety Filter Bar -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-grow">
+          <i data-lucide="search" class="w-4 h-4 themed-text-secondary absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="product-search-input" oninput="renderProducts()" placeholder="Search product name, variety, size, or colour..." class="w-full pl-11 pr-4 py-3 rounded-2xl themed-card themed-text-primary focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+        </div>
+        <select id="product-variety-filter" onchange="renderProducts()" class="px-4 py-3 rounded-2xl themed-card themed-text-primary font-semibold text-sm focus:outline-none">
+          <option value="all">All Varieties / Categories</option>
+        </select>
+      </div>
+
+      <!-- Live Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamically rendered products -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. MEDIA & VIDEOS GALLERY (FUTURE-PROOF REPO SYNC) ==================== -->
+    <section id="page-media" class="page-section hidden space-y-8">
+      <div class="rounded-3xl p-6 sm:p-8 themed-card shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider themed-accent-text mb-1">
+            <i data-lucide="film" class="w-4 h-4"></i> Dynamic Media & Video Hub
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold themed-text-primary">Product Videos & Media Gallery</h1>
+          <p class="text-sm themed-text-secondary mt-1">
+            Automatically displays all product images, promotional videos, and future media files uploaded to <code class="text-xs px-1.5 py-0.5 rounded themed-accent-soft">santoshkumarkhura71-dot.github.io/bharat-ka-apnadukan/</code>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://youtube.com/@death200pain?si=cR7xh7ETpr3AQY1o" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-sm flex items-center gap-2 shadow hover:bg-red-700">
+            <i data-lucide="youtube" class="w-4 h-4"></i> YouTube Channel
+          </a>
+          <a href="https://www.instagram.com/judestheer?jplx=cHU3dzFqaHN1MDFj" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white font-bold text-sm flex items-center gap-2 shadow">
+            <i data-lucide="instagram" class="w-4 h-4"></i> Instagram Reels
+          </a>
+        </div>
+      </div>
+
+      <!-- Dynamic Media Grid -->
+      <div id="media-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated automatically from repository images, videos, and media entries -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. ARTICLES PAGE ==================== -->
+    <section id="page-articles" class="page-section hidden space-y-8">
+      <div class="rounded-3xl p-6 sm:p-8 themed-card shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-wider themed-accent-text">Knowledge & Stories</span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold themed-text-primary mt-1">bharat ka apnadukan Articles</h1>
+        <p class="text-sm themed-text-secondary mt-1">Read our original guides on authentic Indian products, safe digital UPI payments, and smart shopping.</p>
+      </div>
+
+      <div id="articles-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT US PAGE ==================== -->
+    <section id="page-about" class="page-section hidden space-y-8">
+      <div class="rounded-3xl p-6 sm:p-10 themed-card shadow-sm space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full themed-accent-soft text-xs font-bold">
+          <i data-lucide="award" class="w-4 h-4"></i> 100% Original Indian Storefront
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold themed-text-primary">About <span class="themed-accent-text">bharat ka apnadukan</span></h1>
+        <p class="text-base sm:text-lg themed-text-secondary leading-relaxed">
+          <strong>bharat ka apnadukan</strong> was founded with a simple, heartfelt mission: to bring trustworthy, transparent, and personal shopping to every household across India. Unlike impersonal marketplaces filled with middlemen, we connect customers directly with our live catalog and direct customer support.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-6 pt-2">
+          <div class="p-6 rounded-2xl themed-bg-secondary border themed-border space-y-2">
+            <i data-lucide="shield-check" class="w-8 h-8 themed-accent-text"></i>
+            <h3 class="text-lg font-bold themed-text-primary">Honest Quality & Pricing</h3>
+            <p class="text-sm themed-text-secondary">Every product listed on our platform is transparently priced in Indian Rupees (₹) with clear details on variety, size, colour, and stock availability.</p>
+          </div>
+          <div class="p-6 rounded-2xl themed-bg-secondary border themed-border space-y-2">
+            <i data-lucide="message-circle" class="w-8 h-8 text-emerald-600"></i>
+            <h3 class="text-lg font-bold themed-text-primary">Personal WhatsApp Assistance</h3>
+            <p class="text-sm themed-text-secondary">When you place an order, you connect directly with us on WhatsApp (<strong>9692545966</strong>) so every customization and delivery detail is confirmed personally.</p>
+          </div>
+          <div class="p-6 rounded-2xl themed-bg-secondary border themed-border space-y-2">
+            <i data-lucide="globe" class="w-8 h-8 text-indigo-600"></i>
+            <h3 class="text-lg font-bold themed-text-primary">Accessible For Every Indian</h3>
+            <p class="text-sm themed-text-secondary">Built with multi-language support, voice Text-to-Speech narration, adjustable zoom, and comfortable colour themes so everyone can shop effortlessly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PRIVACY POLICY PAGE ==================== -->
+    <section id="page-privacy" class="page-section hidden space-y-6">
+      <div class="rounded-3xl p-6 sm:p-10 themed-card shadow-sm space-y-5 leading-relaxed">
+        <h1 class="text-3xl font-extrabold themed-text-primary">Privacy Policy</h1>
+        <p class="text-xs themed-text-secondary">Last Updated: December 2026 • Effective for bharat ka apnadukan</p>
+        
+        <h2 class="text-xl font-bold themed-text-primary pt-2">1. Information We Collect</h2>
+        <p class="text-sm themed-text-secondary">
+          At <strong>bharat ka apnadukan</strong>, we respect your privacy and collect minimal personal data. When you select products, enter your delivery name or address for checkout, or submit feedback, that information is processed locally in your browser and transmitted only when you voluntarily initiate a WhatsApp order message to <strong>9692545966</strong> or send an email to <strong>santoshkumarkhura71@gmail.com</strong>.
+        </p>
+
+        <h2 class="text-xl font-bold themed-text-primary pt-2">2. UPI Payments & Financial Security</h2>
+        <p class="text-sm themed-text-secondary">
+          We never ask for or store your UPI PIN, bank passwords, or card numbers on our website. All UPI payments are executed directly through your trusted UPI application (PhonePe, Google Pay, Paytm, BHIM, etc.) by scanning our verified UPI QR code (<strong>9692545966-s792@ybl</strong>).
+        </p>
+
+        <h2 class="text-xl font-bold themed-text-primary pt-2">3. Local Storage & Preferences</h2>
+        <p class="text-sm themed-text-secondary">
+          Our website uses browser local storage solely to remember your selected colour theme, language preference, zoom level, and shopping bag items for a smoother browsing experience.
+        </p>
+
+        <h2 class="text-xl font-bold themed-text-primary pt-2">4. Contact Regarding Privacy</h2>
+        <p class="text-sm themed-text-secondary">
+          If you have any questions about this Privacy Policy, please contact us at <strong>santoshkumarkhura71@gmail.com</strong> or call/WhatsApp <strong>+91 9692545966</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 7. TERMS & CONDITIONS PAGE ==================== -->
+    <section id="page-terms" class="page-section hidden space-y-6">
+      <div class="rounded-3xl p-6 sm:p-10 themed-card shadow-sm space-y-5 leading-relaxed">
+        <h1 class="text-3xl font-extrabold themed-text-primary">Terms & Conditions</h1>
+        <p class="text-xs themed-text-secondary">Welcome to bharat ka apnadukan. By accessing and placing orders on this website, you agree to the following terms.</p>
+
+        <h2 class="text-xl font-bold themed-text-primary pt-2">1. Product Listings & Availability</h2>
+        <p class="text-sm themed-text-secondary">
+          All product details—including prices, available quantities, varieties, sizes, and colours—are dynamically synced from our official repository. While we strive for 100% real-time accuracy, final stock availability is confirmed during your WhatsApp order verification.
+        </p>
+
+        <h2 class="text-xl font-bold themed-text-primary pt-2">2. Ordering Process via WhatsApp</h2>
+        <p class="text-sm themed-text-secondary">
+          Clicking "Buy Now" or "Confirm & Order via WhatsApp" compiles your selected items and redirects you to our official WhatsApp number (<strong>9692545966</strong>). An order is considered confirmed once acknowledged by our team on WhatsApp.
+        </p>
+
+        <h2 class="text-xl font-bold themed-text-primary pt-2">3. Payments via UPI</h2>
+        <p class="text-sm themed-text-secondary">
+          Customers may pay using our official UPI ID <strong>9692545966-s792@ybl</strong> via the scannable QR code provided on the payment screen. Please share your UPI transaction reference screenshot on WhatsApp for rapid dispatch.
+        </p>
+
+        <h2 class="text-xl font-bold themed-text-primary pt-2">4. Intellectual Property</h2>
+        <p class="text-sm themed-text-secondary">
+          The brand name <strong>bharat ka apnadukan</strong>, logo, articles, and original product media belong exclusively to their respective owners and may not be reproduced without written permission.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT US PAGE ==================== -->
+    <section id="page-contact" class="page-section hidden space-y-8">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Contact Information Cards -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl p-6 sm:p-8 themed-card shadow-sm space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider themed-accent-text">Get In Touch</span>
+            <h1 class="text-3xl font-extrabold themed-text-primary">Contact Us</h1>
+            <p class="text-sm themed-text-secondary">Have a question about a product, bulk order, or payment? Reach out directly via phone, WhatsApp, or email.</p>
+
+            <div class="space-y-4 pt-2">
+              <!-- Phone & WhatsApp -->
+              <div class="p-4 rounded-2xl themed-bg-secondary border themed-border flex items-start gap-3.5">
+                <div class="p-2.5 rounded-xl themed-accent-bg shrink-0">
+                  <i data-lucide="phone-call" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase themed-text-secondary">Phone & WhatsApp Support</div>
+                  <a href="tel:+919692545966" class="text-lg font-extrabold themed-text-primary hover:underline block mt-0.5">+91 9692545966</a>
+                  <a href="https://wa.me/919692545966" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 mt-1 hover:underline">
+                    Chat on WhatsApp &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="p-4 rounded-2xl themed-bg-secondary border themed-border flex items-start gap-3.5">
+                <div class="p-2.5 rounded-xl bg-indigo-600 text-white shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold uppercase themed-text-secondary">Official Email Address</div>
+                  <a href="mailto:santoshkumarkhura71@gmail.com" class="text-sm sm:text-base font-extrabold themed-text-primary hover:underline break-all block mt-0.5">
+                    santoshkumarkhura71@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="p-4 rounded-2xl themed-bg-secondary border themed-border space-y-2.5">
+                <div class="text-xs font-bold uppercase themed-text-secondary">Official Social Media</div>
+                <div class="flex flex-wrap gap-2">
+                  <a href="https://www.instagram.com/judestheer?jplx=cHU3dzFqaHN1MDFj" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[130px] px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white text-xs font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+                  </a>
+                  <a href="https://youtube.com/@death200pain?si=cR7xh7ETpr3AQY1o" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[130px] px-3.5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="youtube" class="w-4 h-4"></i> YouTube
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact Form -->
+        <div class="lg:col-span-7">
+          <form onsubmit="handleContactSubmit(event)" class="rounded-3xl p-6 sm:p-8 themed-card shadow-sm space-y-5">
+            <h2 class="text-2xl font-extrabold themed-text-primary">Send Us a Direct Message</h2>
+            <p class="text-sm themed-text-secondary">Fill in your message below and send it straight to our WhatsApp or Email.</p>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase themed-text-secondary mb-1.5">Your Name *</label>
+                <input type="text" id="contact-name" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl themed-bg-primary border themed-border themed-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase themed-text-secondary mb-1.5">Your Phone / Email *</label>
+                <input type="text" id="contact-phone" required placeholder="Mobile number or email" class="w-full px-4 py-3 rounded-xl themed-bg-primary border themed-border themed-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase themed-text-secondary mb-1.5">Subject</label>
+              <input type="text" id="contact-subject" placeholder="Product enquiry, Order support, etc." class="w-full px-4 py-3 rounded-xl themed-bg-primary border themed-border themed-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase themed-text-secondary mb-1.5">Your Message *</label>
+              <textarea id="contact-message" rows="4" required placeholder="Write your query here..." class="w-full px-4 py-3 rounded-xl themed-bg-primary border themed-border themed-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button type="submit" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow">
+                <i data-lucide="send" class="w-4 h-4"></i> Send via WhatsApp
+              </button>
+              <button type="button" onclick="sendContactEmail()" class="px-6 py-3.5 rounded-xl themed-accent-bg font-bold text-sm flex items-center gap-2 shadow">
+                <i data-lucide="mail" class="w-4 h-4"></i> Send via Email
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. FEEDBACK PAGE ==================== -->
+    <section id="page-feedback" class="page-section hidden space-y-8">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6">
+          <form onsubmit="handleFeedbackSubmit(event)" class="rounded-3xl p-6 sm:p-8 themed-card shadow-sm space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider themed-accent-text">Customer Voice</span>
+            <h1 class="text-3xl font-extrabold themed-text-primary">Share Your Feedback</h1>
+            <p class="text-sm themed-text-secondary">Your honest review helps <strong>bharat ka apnadukan</strong> serve you better every day.</p>
+
+            <div>
+              <label class="block text-xs font-bold uppercase themed-text-secondary mb-1.5">Your Name *</label>
+              <input type="text" id="fb-name" required placeholder="e.g., Rajesh Kumar" class="w-full px-4 py-3 rounded-xl themed-bg-primary border themed-border themed-text-primary text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase themed-text-secondary mb-1.5">Rate Your Experience *</label>
+              <div class="flex items-center gap-2" id="star-rating-group">
+                <button type="button" onclick="setRating(1)" class="star-btn text-2xl text-amber-400">★</button>
+                <button type="button" onclick="setRating(2)" class="star-btn text-2xl text-amber-400">★</button>
+                <button type="button" onclick="setRating(3)" class="star-btn text-2xl text-amber-400">★</button>
+                <button type="button" onclick="setRating(4)" class="star-btn text-2xl text-amber-400">★</button>
+                <button type="button" onclick="setRating(5)" class="star-btn text-2xl text-amber-400">★</button>
+                <span id="rating-text" class="text-xs font-bold themed-text-secondary ml-2">5 / 5 Excellent</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase themed-text-secondary mb-1.5">Your Review / Suggestions *</label>
+              <textarea id="fb-comment" rows="4" required placeholder="Tell us about product quality, WhatsApp ordering experience, or website features..." class="w-full px-4 py-3 rounded-xl themed-bg-primary border themed-border themed-text-primary text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl themed-accent-bg font-bold text-sm shadow-lg">
+              Submit & Share Feedback
+            </button>
+          </form>
+        </div>
+
+        <!-- Recent Customer Feedback List -->
+        <div class="lg:col-span-6 space-y-4">
+          <h2 class="text-2xl font-extrabold themed-text-primary">Recent Customer Reviews</h2>
+          <div id="feedback-list" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PAYMENT & WHATSAPP ORDER MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="themed-card rounded-3xl max-w-2xl w-full p-5 sm:p-8 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto space-y-6">
+      <div class="flex items-center justify-between border-b themed-border pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase themed-accent-text">Fast & Secure Checkout</span>
+          <h2 class="text-2xl font-extrabold themed-text-primary">Order & UPI Payment</h2>
+        </div>
+        <button onclick="closeCheckoutModal()" class="p-2 rounded-full themed-bg-secondary hover:opacity-80" aria-label="Close Modal">
+          <i data-lucide="x" class="w-5 h-5 themed-text-primary"></i>
+        </button>
+      </div>
+
+      <!-- Selected Items Summary -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm uppercase themed-text-secondary">Selected Product Details</h3>
+          <button onclick="clearCart()" class="text-xs text-rose-500 font-semibold hover:underline">Clear Bag</button>
+        </div>
+        <div id="checkout-items-list" class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="p-4 rounded-2xl themed-bg-secondary border themed-border flex items-center justify-between">
+          <span class="font-bold themed-text-primary">Total Payable Amount:</span>
+          <span id="checkout-total-amount" class="text-2xl font-extrabold themed-accent-text">₹0</span>
+        </div>
+      </div>
+
+      <!-- UPI QR Code Section (9692545966-s792@ybl) -->
+      <div class="p-5 rounded-2xl themed-bg-secondary border themed-border text-center space-y-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Scan & Pay via Any UPI App
+        </div>
+        <div id="upi-qr-container" class="flex justify-center my-2"></div>
+        <div class="space-y-1">
+          <p class="text-xs themed-text-secondary">Official Merchant UPI ID:</p>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl themed-card border themed-border">
+            <code class="font-bold text-sm themed-text-primary select-all">9692545966-s792@ybl</code>
+            <button onclick="copyText('9692545966-s792@ybl', 'UPI ID copied to clipboard!')" class="text-xs font-bold themed-accent-text hover:underline">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Delivery Details for WhatsApp Pre-fill -->
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold themed-text-secondary mb-1">Customer Name (Optional)</label>
+          <input type="text" id="cust-name" placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-xl themed-bg-primary border themed-border themed-text-primary text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold themed-text-secondary mb-1">Delivery Address / Pin Code</label>
+          <input type="text" id="cust-address" placeholder="Village/City, State, PIN" class="w-full px-3.5 py-2.5 rounded-xl themed-bg-primary border themed-border themed-text-primary text-sm" />
+        </div>
+      </div>
+
+      <!-- Primary WhatsApp Redirect Order Button -->
+      <div class="space-y-2.5 pt-1">
+        <button onclick="orderViaWhatsApp()" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-xl flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5">
+          <i data-lucide="message-circle" class="w-6 h-6"></i>
+          <span>Place Order & Send Details on WhatsApp (9692545966)</span>
+        </button>
+        <p class="text-[11px] text-center themed-text-secondary">
+          Clicking above redirects you to WhatsApp (<strong>9692545966</strong>) with your complete product name, variety, size, colour, quantity, and price pre-filled.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ARTICLE READER MODAL ==================== -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="themed-card rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b themed-border pb-4">
+        <div>
+          <span id="modal-article-tag" class="text-xs font-bold uppercase themed-accent-text">Guide</span>
+          <h2 id="modal-article-title" class="text-2xl sm:text-3xl font-extrabold themed-text-primary mt-1">Article Title</h2>
+          <p id="modal-article-meta" class="text-xs themed-text-secondary mt-1">By bharat ka apnadukan Editorial</p>
+        </div>
+        <button onclick="closeArticleModal()" class="p-2 rounded-full themed-bg-secondary">
+          <i data-lucide="x" class="w-5 h-5 themed-text-primary"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="speakModalArticle()" class="px-3.5 py-1.5 rounded-xl themed-accent-bg text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen to Article
+        </button>
+        <button onclick="shareCurrentArticle()" class="px-3.5 py-1.5 rounded-xl themed-card text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 themed-accent-text"></i> Share Article
+        </button>
+      </div>
+      <div id="modal-article-body" class="space-y-4 text-sm sm:text-base themed-text-primary leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SOCIAL SHARE FALLBACK MODAL ==================== -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="themed-card rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold themed-text-primary">Share With Friends & Family</h3>
+        <button onclick="document.getElementById('share-modal').classList.add('hidden')" class="p-1.5 rounded-full themed-bg-secondary">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="share-preview-text" class="text-xs themed-text-secondary bg-black/5 p-3 rounded-xl"></p>
+      <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+        <a id="share-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-emerald-600 text-white flex items-center justify-center gap-2">WhatsApp</a>
+        <a id="share-tg-link" href="#" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-sky-500 text-white flex items-center justify-center gap-2">Telegram</a>
+        <a id="share-fb-link" href="#" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-blue-700 text-white flex items-center justify-center gap-2">Facebook</a>
+        <a id="share-tw-link" href="#" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-900 text-white flex items-center justify-center gap-2">X (Twitter)</a>
+      </div>
+      <button onclick="copyShareUrl()" class="w-full py-2.5 rounded-xl themed-accent-bg text-xs font-bold">Copy Link</button>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="themed-bg-secondary border-t themed-border mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <!-- Brand Info -->
+      <div class="space-y-3">
+        <div class="text-xl font-extrabold themed-text-primary">bharat ka <span class="themed-accent-text">apnadukan</span></div>
+        <p class="text-xs sm:text-sm themed-text-secondary leading-relaxed">
+          Authentic products directly connected from our live GitHub database. Fast UPI QR checkout and personal WhatsApp ordering support.
+        </p>
+        <div class="flex items-center gap-2.5 pt-1">
+          <a href="https://www.instagram.com/judestheer?jplx=cHU3dzFqaHN1MDFj" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 text-white hover:opacity-90" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="https://youtube.com/@death200pain?si=cR7xh7ETpr3AQY1o" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-red-600 text-white hover:bg-red-700" aria-label="YouTube">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/919692545966" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700" aria-label="WhatsApp">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Pages -->
+      <div class="space-y-2.5 text-sm">
+        <div class="font-bold themed-text-primary uppercase text-xs tracking-wider">Store Navigation</div>
+        <ul class="space-y-1.5 themed-text-secondary">
+          <li><button onclick="navigateTo('home')" class="hover:underline">Home</button></li>
+          <li><button onclick="navigateTo('products')" class="hover:underline">All Products</button></li>
+          <li><button onclick="navigateTo('media')" class="hover:underline">Media & Videos</button></li>
+          <li><button onclick="navigateTo('articles')" class="hover:underline">Articles & Guides</button></li>
+          <li><button onclick="openCheckoutModal()" class="hover:underline font-semibold themed-accent-text">UPI QR Payment Page</button></li>
+        </ul>
+      </div>
+
+      <!-- Legal & Support -->
+      <div class="space-y-2.5 text-sm">
+        <div class="font-bold themed-text-primary uppercase text-xs tracking-wider">Customer Care & Policies</div>
+        <ul class="space-y-1.5 themed-text-secondary">
+          <li><button onclick="navigateTo('about')" class="hover:underline">About Us</button></li>
+          <li><button onclick="navigateTo('contact')" class="hover:underline">Contact Us</button></li>
+          <li><button onclick="navigateTo('feedback')" class="hover:underline">Customer Feedback</button></li>
+          <li><button onclick="navigateTo('privacy')" class="hover:underline">Privacy Policy</button></li>
+          <li><button onclick="navigateTo('terms')" class="hover:underline">Terms & Conditions</button></li>
+        </ul>
+      </div>
+
+      <!-- Direct Contact Details -->
+      <div class="space-y-2.5 text-sm">
+        <div class="font-bold themed-text-primary uppercase text-xs tracking-wider">Direct Contact</div>
+        <p class="themed-text-secondary text-xs">Phone / WhatsApp:</p>
+        <a href="tel:+919692545966" class="font-bold themed-text-primary block hover:underline">+91 9692545966</a>
+        <p class="themed-text-secondary text-xs pt-1">Email:</p>
+        <a href="mailto:santoshkumarkhura71@gmail.com" class="font-bold themed-text-primary block break-all hover:underline">santoshkumarkhura71@gmail.com</a>
+        <p class="themed-text-secondary text-xs pt-1">UPI ID: <code class="font-bold themed-accent-text">9692545966-s792@ybl</code></p>
+      </div>
+
+    </div>
+    <div class="border-t themed-border py-4 px-4 text-center text-xs themed-text-secondary">
+      &copy; <span id="current-year"></span> <strong>bharat ka apnadukan</strong>. All Rights Reserved. | Connected to GitHub Product Repository.
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & GITHUB REPOSITORY DATABASE CONNECTION
+    // =========================================================================
+    const REPO_BASE_URL = "https://santoshkumarkhura71-dot.github.io/bharat-ka-apnadukan/";
+    const PRODUCTS_JSON_URL = REPO_BASE_URL + "products-details.json";
+    const MEDIA_JSON_URL = REPO_BASE_URL + "media.json";
+    const WHATSAPP_NUMBER = "919692545966";
+    const UPI_ID = "9692545966-s792@ybl";
+    const STORE_NAME = "bharat ka apnadukan";
+
+    // Application State
+    let state = {
+      products: [],
+      extraMedia: [],
+      cart: JSON.parse(localStorage.getItem("bka_cart") || "[]"),
+      zoom: parseInt(localStorage.getItem("bka_zoom") || "100", 10),
+      theme: localStorage.getItem("bka_theme") || "saffron",
+      lang: localStorage.getItem("bka_lang") || "en",
+      currentPage: "home",
+      selectedRating: 5,
+      activeArticle: null,
+      sharePayload: { title: STORE_NAME, text: "Check out bharat ka apnadukan!", url: window.location.href }
+    };
+
+    // =========================================================================
+    // 2. MULTI-LANGUAGE DICTIONARY (6 INDIAN & GLOBAL LANGUAGES)
+    // =========================================================================
+    const TRANSLATIONS = {
+      en: {
+        nav_home: "Home",
+        nav_products: "Products",
+        nav_media: "Media & Videos",
+        nav_articles: "Articles",
+        nav_about: "About Us",
+        nav_contact: "Contact Us",
+        nav_feedback: "Feedback",
+        nav_privacy: "Privacy Policy",
+        nav_terms: "Terms & Conditions",
+        btn_cart: "Bag / Pay",
+        tts_label: "Listen:",
+        tts_read: "Read Page",
+        hero_badge: "Live Connected to Official GitHub Storefront",
+        hero_title_1: "Welcome to",
+        hero_subtitle: "Your trusted Indian digital marketplace. Browse verified products synced directly from our live catalog, pay seamlessly via UPI QR code, and confirm your order instantaneously on WhatsApp.",
+        hero_cta_shop: "Explore Live Products",
+        hero_cta_pay: "Scan UPI QR",
+        featured_products_title: "Featured Store Products",
+        featured_articles_title: "Latest Articles & Buyer Guides",
+        products_page_title: "Our Products Catalog"
+      },
+      hi: {
+        nav_home: "होम",
+        nav_products: "उत्पाद (Products)",
+        nav_media: "वीडियो और मीडिया",
+        nav_articles: "लेख (Articles)",
+        nav_about: "हमारे बारे में",
+        nav_contact: "संपर्क करें",
+        nav_feedback: "प्रतिक्रिया",
+        nav_privacy: "गोपनीयता नीति",
+        nav_terms: "नियम और शर्तें",
+        btn_cart: "बैग / भुगतान",
+        tts_label: "सुनें:",
+        tts_read: "पेज पढ़ें",
+        hero_badge: "आधिकारिक GitHub स्टोर से लाइव जुड़ा हुआ",
+        hero_title_1: "स्वागत है",
+        hero_subtitle: "आपका भरोसेमंद भारतीय डिजिटल बाज़ार। हमारे लाइव कैटलॉग से सीधे उत्पाद देखें, UPI QR कोड से भुगतान करें, और WhatsApp पर तुरंत अपना ऑर्डर कन्फर्म करें।",
+        hero_cta_shop: "उत्पाद देखें",
+        hero_cta_pay: "UPI QR स्कैन करें",
+        featured_products_title: "प्रमुख स्टोर उत्पाद",
+        featured_articles_title: "नवीनतम लेख और खरीदारी गाइड",
+        products_page_title: "हमारा उत्पाद कैटलॉग"
+      },
+      or: {
+        nav_home: "ହୋମ୍",
+        nav_products: "ଉତ୍ପାଦଗୁଡ଼ିକ",
+        nav_media: "ଭିଡିଓ ଏବଂ ମିଡିଆ",
+        nav_articles: "ଆର୍ଟିକିଲ୍",
+        nav_about: "ଆମ ବିଷୟରେ",
+        nav_contact: "ଯୋଗାଯୋଗ କରନ୍ତୁ",
+        nav_feedback: "ମତାମତ",
+        nav_privacy: "ଗୋପନୀୟତା ନୀତି",
+        nav_terms: "ନିୟମ ଏବଂ ସର୍ତ୍ତାବଳୀ",
+        btn_cart: "ବ୍ୟାଗ୍ / ପେମେଣ୍ଟ",
+        tts_label: "ଶୁଣନ୍ତୁ:",
+        tts_read: "ପୃଷ୍ଠା ପଢ଼ନ୍ତୁ",
+        hero_badge: "ଅଫିସିଆଲ୍ GitHub ଷ୍ଟୋର୍ ସହିତ ସିଧାସଳଖ ସଂଯୁକ୍ତ",
+        hero_title_1: "ସ୍ୱାଗତମ୍",
+        hero_subtitle: "ଆପଣଙ୍କ ବିଶ୍ୱସ୍ତ ଭାରତୀୟ ଡିଜିଟାଲ୍ ଦୋକାନ। ଆମର ଲାଇଭ୍ କ୍ୟାଟାଲଗରୁ ସିଧାସଳଖ ଉତ୍ପାଦ ଦେଖନ୍ତୁ, UPI QR କୋଡ୍ ମାଧ୍ୟମରେ ପେମେଣ୍ଟ କରନ୍ତୁ ଏବଂ WhatsApp ରେ ଅର୍ଡର କନଫର୍ମ କରନ୍ତୁ।",
+        hero_cta_shop: "ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+        hero_cta_pay: "UPI QR ସ୍କାନ୍ କରନ୍ତୁ",
+        featured_products_title: "ବିଶେଷ ଷ୍ଟୋର୍ ଉତ୍ପାଦ",
+        featured_articles_title: "ନୂତନ ଆର୍ଟିକିଲ୍ ଏବଂ ଗାଇଡ୍",
+        products_page_title: "ଆମର ଉତ୍ପାଦ ତାଲିକା"
+      },
+      bn: {
+        nav_home: "হোম",
+        nav_products: "পণ্যসমূহ",
+        nav_media: "ভিডিও ও মিডিয়া",
+        nav_articles: "প্রবন্ধ",
+        nav_about: "আমাদের সম্পর্কে",
+        nav_contact: "যোগাযোগ করুন",
+        nav_feedback: "মতামত",
+        nav_privacy: "গোপনীয়তা নীতি",
+        nav_terms: "শর্তাবলী",
+        btn_cart: "ব্যাগ / পেমেন্ট",
+        tts_label: "শুনুন:",
+        tts_read: "পৃষ্ঠা পড়ুন",
+        hero_badge: "অফিসিয়াল GitHub স্টোরের সাথে সরাসরি যুক্ত",
+        hero_title_1: "স্বাগতম",
+        hero_subtitle: "আপনার বিশ্বস্ত ভারতীয় ডিজিটাল মার্কেটপ্লেস। সরাসরি আমাদের লাইভ ক্যাটালগ থেকে পণ্য দেখুন, UPI QR কোডের মাধ্যমে পেমেন্ট করুন এবং হোয়াটসঅ্যাপে অর্ডার নিশ্চিত করুন।",
+        hero_cta_shop: "পণ্য দেখুন",
+        hero_cta_pay: "UPI QR স্ক্যান করুন",
+        featured_products_title: "সেরা স্টোর পণ্য",
+        featured_articles_title: "সাম্প্রতিক প্রবন্ধ ও গাইড",
+        products_page_title: "আমাদের পণ্যের তালিকা"
+      },
+      ta: {
+        nav_home: "முகப்பு",
+        nav_products: "பொருட்கள்",
+        nav_media: "வீடியோக்கள்",
+        nav_articles: "கட்டுரைகள்",
+        nav_about: "எங்களை பற்றி",
+        nav_contact: "தொடர்பு கொள்ள",
+        nav_feedback: "கருத்து",
+        nav_privacy: "தனியுரிமை கொள்கை",
+        nav_terms: "விதிமுறைகள்",
+        btn_cart: "பை / கட்டணம்",
+        tts_label: "கேளுங்கள்:",
+        tts_read: "பக்கத்தை படி",
+        hero_badge: "GitHub நேரடி அங்காடியுடன் இணைக்கப்பட்டுள்ளது",
+        hero_title_1: "நல்வரவு",
+        hero_subtitle: "உங்கள் நம்பகமான இந்திய டிஜிட்டல் அங்காடி. நேரடி தயாரிப்புகளைப் பார்த்து, UPI QR மூலம் பணம் செலுத்தி, WhatsApp வழியாக ஆர்டர் செய்யுங்கள்.",
+        hero_cta_shop: "பொருட்களைப் பார்க்க",
+        hero_cta_pay: "UPI QR ஸ்கேன்",
+        featured_products_title: "சிறப்பு தயாரிப்புகள்",
+        featured_articles_title: "சமீபத்திய கட்டுரைகள்",
+        products_page_title: "எங்கள் தயாரிப்புகள்"
+      },
+      te: {
+        nav_home: "హోమ్",
+        nav_products: "ఉత్పత్తులు",
+        nav_media: "వీడియోలు & మీడియా",
+        nav_articles: "వ్యాసాలు",
+        nav_about: "మా గురించి",
+        nav_contact: "సంప్రదించండి",
+        nav_feedback: "అభిప్రాయం",
+        nav_privacy: "గోప్యతా విధానం",
+        nav_terms: "నిబంధనలు",
+        btn_cart: "బ్యాగ్ / చెల్లింపు",
+        tts_label: "వినండి:",
+        tts_read: "పేజీ చదవండి",
+        hero_badge: "అధికారిక GitHub స్టోర్‌తో నేరుగా అనుసంధానించబడింది",
+        hero_title_1: "స్వాగతం",
+        hero_subtitle: "మీ నమ్మకమైన భారతీయ డిజిటల్ దుకాణం. మా లైవ్ కేటలాగ్ నుండి ఉత్పత్తులను చూడండి, UPI QR ద్వారా చెల్లించండి మరియు WhatsApp ద్వారా ఆర్డర్ చేయండి.",
+        hero_cta_shop: "ఉత్పత్తులను చూడండి",
+        hero_cta_pay: "UPI QR స్కాన్ చేయండి",
+        featured_products_title: "ప్రత్యేక ఉత్పత్తులు",
+        featured_articles_title: "తాజా వ్యాసాలు",
+        products_page_title: "మా ఉత్పత్తుల కేటలాగ్"
+      }
+    };
+
+    // =========================================================================
+    // 3. ORIGINAL ARTICLES CONTENT
+    // =========================================================================
+    const ARTICLES_DATA = [
+      {
+        id: "art-1",
+        tag: "Smart Shopping Guide",
+        title: "Why Direct-to-Customer Stores Are Transforming Indian Shopping",
+        date: "December 2026",
+        readTime: "4 min read",
+        summary: "Discover how buying directly from verified Indian storefronts like bharat ka apnadukan ensures genuine quality, transparent pricing, and personal human support.",
+        content: [
+          "Across India, shoppers are increasingly choosing direct, transparent online stores over cluttered mega-marketplaces. When you shop with bharat ka apnadukan, you interact directly with the seller without hidden platform commissions inflating your price.",
+          "Every product listed on our platform is synced directly from our live repository, meaning you see real details on variety, size, colour, and stock quantity before placing your order.",
+          "Furthermore, direct WhatsApp ordering ensures that if you have any special request—such as gift packaging, specific size verification, or delivery timing—you receive an immediate, personal response."
+        ]
+      },
+      {
+        id: "art-2",
+        tag: "Digital Payments Safety",
+        title: "How to Pay Safely Using UPI QR Codes Online",
+        date: "December 2026",
+        readTime: "3 min read",
+        summary: "A quick checklist for safe, instant UPI transactions using verified merchant QR codes and order confirmation receipts.",
+        content: [
+          "Unified Payments Interface (UPI) has made digital payments effortless across every corner of Bharat. Whether you use PhonePe, Google Pay, Paytm, or BHIM, scanning a verified QR code takes just seconds.",
+          "Always verify the merchant UPI ID before entering your PIN. On bharat ka apnadukan, our official UPI ID (9692545966-s792@ybl) is clearly displayed alongside a dynamically generated QR code.",
+          "Once your payment is complete, simply click 'Place Order & Send Details on WhatsApp' so your order details and payment confirmation stay neatly documented in your chat."
+        ]
+      },
+      {
+        id: "art-3",
+        tag: "Choosing Quality",
+        title: "5 Things to Check Before Buying Apparel & Lifestyle Products Online",
+        date: "November 2026",
+        readTime: "5 min read",
+        summary: "From checking fabric variety and accurate sizing to verifying colour options—here is how to make every purchase a delight.",
+        content: [
+          "1. Check Product Variety & Material: Always read the variety and material description carefully so you know what to expect upon delivery.",
+          "2. Confirm Your Exact Size: Select your preferred size option (such as S, M, L, XL or custom dimensions) directly on the product card before adding to your bag.",
+          "3. Verify Colour Choices: Screens can vary slightly in brightness, so checking the listed colour name ensures complete clarity.",
+          "4. Review Stock Quantity: Live stock indicators let you order single pieces or multiple quantities with confidence.",
+          "5. Direct Seller Support: Never hesitate to message us on WhatsApp at 9692545966 for real photos or quick product queries."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. GITHUB REPOSITORY LIVE FETCHER (PRODUCTS + FUTURE MEDIA/VIDEOS)
+    // =========================================================================
+    async function fetchRepoData(showNotification = false) {
+      const statusBadge = document.getElementById("repo-sync-status");
+      if (statusBadge) {
+        statusBadge.textContent = "Syncing with GitHub...";
+        statusBadge.className = "text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800";
+      }
+
+      try {
+        // Cache-busting timestamp ensures any future updates in GitHub show immediately
+        const cacheBuster = `?t=${Date.now()}`;
+        const response = await fetch(PRODUCTS_JSON_URL + cacheBuster, { cache: "no-store" });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const rawData = await response.json();
+        const normalized = normalizeGitHubProducts(rawData);
+        state.products = normalized.products;
+        state.extraMedia = normalized.media;
+
+        // Also check optional media.json in the same GitHub repository for future videos/media
+        try {
+          const mediaRes = await fetch(MEDIA_JSON_URL + cacheBuster, { cache: "no-store" });
+          if (mediaRes.ok) {
+            const mediaJson = await mediaRes.json();
+            const parsedExtra = extractMediaItems(mediaJson);
+            state.extraMedia = [...state.extraMedia, ...parsedExtra];
+          }
+        } catch (e) {
+          // media.json is optional; silently ignore if not yet created in GitHub repo
+        }
+
+        if (statusBadge) {
+          statusBadge.textContent = `Live Synced (${state.products.length} Product${state.products.length === 1 ? "" : "s"})`;
+          statusBadge.className = "text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800";
+        }
+
+        populateVarietyFilter();
+        renderProducts();
+        renderMediaGallery();
+
+        if (showNotification) {
+          showToast("Storefront synced with latest GitHub repository data!");
+        }
+      } catch (error) {
+        console.warn("GitHub JSON fetch fallback active:", error);
+        // Graceful fallback using your exact GitHub product-1.jpg if network/CORS temporarily fails
+        state.products = [
+          {
+            id: "product-1",
+            name: "Signature Store Product 1",
+            price: 499,
+            quantity: 10,
+            variety: "Featured Collection",
+            sizes: ["S", "M", "L", "XL"],
+            colours: ["Classic", "Royal", "Natural"],
+            image: REPO_BASE_URL + "product-1.jpg",
+            description: "Live product from bharat ka apnadukan GitHub repository (product-1.jpg). Click Refresh Catalog to re-sync products-details.json.",
+            videos: []
+          }
+        ];
+        if (statusBadge) {
+          statusBadge.textContent = "Connected (Fallback Preview)";
+          statusBadge.className = "text-xs font-semibold px-3 py-1.5 rounded-full bg-sky-100 text-sky-800";
+        }
+        populateVarietyFilter();
+        renderProducts();
+        renderMediaGallery();
+      }
+    }
+
+    /**
+     * Flexible normalizer that handles ANY valid JSON schema in products-details.json:
+     * - Array of products: [ { ... }, { ... } ]
+     * - Object with products key: { "products": [ ... ], "videos": [ ... ] }
+     * - Single product object: { "name": "...", "price": "...", ... }
+     */
+    function normalizeGitHubProducts(data) {
+      let rawList = [];
+      let extraMedia = [];
+
+      if (Array.isArray(data)) {
+        rawList = data;
+      } else if (data && typeof data === "object") {
+        if (Array.isArray(data.products)) rawList = data.products;
+        else if (Array.isArray(data.items)) rawList = data.items;
+        else rawList = [data];
+
+        // Extract top-level future videos/media arrays if present in JSON
+        extraMedia = extractMediaItems(data);
+      }
+
+      const products = rawList.map((item, idx) => {
+        const indexNum = idx + 1;
+        // Resolve image URL: supports full URL, relative filename ("product-1.jpg"), or auto-fallback to product-{n}.jpg
+        let rawImg = item.image || item.img || item.photo || item.imageUrl || `product-${indexNum}.jpg`;
+        if (Array.isArray(rawImg)) rawImg = rawImg[0] || `product-${indexNum}.jpg`;
+        const resolvedImg = resolveRepoAssetUrl(rawImg, `product-${indexNum}.jpg`);
+
+        // Parse price cleanly
+        const numericPrice = parseFloat(String(item.price || item.cost || item.amount || 0).replace(/[^0-9.]/g, "")) || 0;
+
+        // Parse sizes (array or comma-separated string)
+        let sizes = item.sizes || item.size || ["Standard"];
+        if (typeof sizes === "string") sizes = sizes.split(",").map(s => s.trim()).filter(Boolean);
+        if (!Array.isArray(sizes) || sizes.length === 0) sizes = ["Standard"];
+
+        // Parse colours (array or comma-separated string)
+        let colours = item.colours || item.colors || item.colour || item.color || ["Default"];
+        if (typeof colours === "string") colours = colours.split(",").map(c => c.trim()).filter(Boolean);
+        if (!Array.isArray(colours) || colours.length === 0) colours = ["Default"];
+
+        // Parse product-specific videos or gallery media if added in future
+        const itemMedia = extractMediaItems(item);
+
+        return {
+          id: item.id || `prod-${indexNum}`,
+          name: item.name || item.title || item.product_name || `Product ${indexNum}`,
+          price: numericPrice,
+          quantity: item.quantity !== undefined ? item.quantity : (item.stock !== undefined ? item.stock : "Available"),
+          variety: item.variety || item.category || item.type || "General",
+          sizes,
+          colours,
+          image: resolvedImg,
+          description: item.description || item.details || item.info || "Authentic quality product available directly from bharat ka apnadukan.",
+          media: itemMedia
+        };
+      });
+
+      return { products, media: extraMedia };
+    }
+
+    function resolveRepoAssetUrl(path, fallbackFile = "product-1.jpg") {
+      if (!path || typeof path !== "string") return REPO_BASE_URL + fallbackFile;
+      const trimmed = path.trim();
+      if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("data:")) {
+        return trimmed;
+      }
+      // Strip leading ./ or /
+      const cleanPath = trimmed.replace(/^\.?\//, "");
+      return REPO_BASE_URL + cleanPath;
+    }
+
+    function extractMediaItems(obj) {
+      const results = [];
+      if (!obj || typeof obj !== "object") return results;
+
+      const candidateKeys = ["videos", "video", "media", "gallery", "files"];
+      candidateKeys.forEach(key => {
+        const val = obj[key];
+        if (!val) return;
+        const arr = Array.isArray(val) ? val : [val];
+        arr.forEach((entry, i) => {
+          if (typeof entry === "string") {
+            results.push({
+              title: obj.name ? `${obj.name} - Media ${i + 1}` : `Store Media ${i + 1}`,
+              url: resolveRepoAssetUrl(entry),
+              type: detectMediaType(entry),
+              description: obj.description || "Uploaded to bharat ka apnadukan repository."
+            });
+          } else if (entry && typeof entry === "object") {
+            const rawUrl = entry.url || entry.src || entry.file || entry.video || entry.image || "";
+            if (rawUrl) {
+              results.push({
+                title: entry.title || entry.name || `Store Media ${i + 1}`,
+                url: resolveRepoAssetUrl(rawUrl),
+                type: entry.type || detectMediaType(rawUrl),
+                description: entry.description || entry.caption || "Official media from bharat ka apnadukan repository."
+              });
+            }
+          }
+        });
+      });
+      return results;
+    }
+
+    function detectMediaType(url) {
+      const lower = String(url).toLowerCase();
+      if (lower.match(/\.(mp4|webm|ogg|mov)(\?|$)/)) return "video";
+      if (lower.includes("youtube.com") || lower.includes("youtu.be")) return "youtube";
+      return "image";
+    }
+
+    // =========================================================================
+    // 5. RENDER PRODUCTS (HOMEPAGE & PRODUCTS PAGE)
+    // =========================================================================
+    function populateVarietyFilter() {
+      const select = document.getElementById("product-variety-filter");
+      if (!select) return;
+      const varieties = [...new Set(state.products.map(p => p.variety).filter(Boolean))];
+      select.innerHTML = `<option value="all">All Varieties / Categories (${state.products.length})</option>` +
+        varieties.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+    }
+
+    function renderProducts() {
+      const searchQuery = (document.getElementById("product-search-input")?.value || "").toLowerCase().trim();
+      const varietyFilter = document.getElementById("product-variety-filter")?.value || "all";
+
+      const filtered = state.products.filter(p => {
+        const matchesVariety = varietyFilter === "all" || p.variety === varietyFilter;
+        const searchable = `${p.name} ${p.variety} ${p.sizes.join(" ")} ${p.colours.join(" ")} ${p.description}`.toLowerCase();
+        const matchesSearch = !searchQuery || searchable.includes(searchQuery);
+        return matchesVariety && matchesSearch;
+      });
+
+      const homeGrid = document.getElementById("home-products-grid");
+      const fullGrid = document.getElementById("products-grid");
+
+      if (homeGrid) {
+        homeGrid.innerHTML = state.products.slice(0, 3).map((p, idx) => createProductCardHTML(p, `home-${idx}`)).join("");
+      }
+
+      if (fullGrid) {
+        if (filtered.length === 0) {
+          fullGrid.innerHTML = `<div class="col-span-full text-center py-12 themed-card rounded-3xl">
+            <p class="text-lg font-bold themed-text-primary">No matching products found.</p>
+            <p class="text-sm themed-text-secondary mt-1">Try clearing your search filter or clicking Refresh Catalog.</p>
+          </div>`;
+        } else {
+          fullGrid.innerHTML = filtered.map((p, idx) => createProductCardHTML(p, `full-${idx}`)).join("");
+        }
+      }
+
+      lucide.createIcons();
+    }
+
+    function createProductCardHTML(product, domKey) {
+      const sizeOptions = product.sizes.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      const colourOptions = product.colours.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      const fallbackImg = `https://placehold.co/600x450/ea580c/ffffff?text=${encodeURIComponent(product.name)}`;
+
+      return `
+        <article class="themed-card rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <!-- Product Image from GitHub Repo -->
+            <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden group">
+              <img 
+                src="${escapeHtml(product.image)}" 
+                alt="${escapeHtml(product.name)}" 
+                onerror="this.onerror=null; this.src='${fallbackImg}';"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold themed-accent-bg shadow">
+                ${escapeHtml(product.variety)}
+              </span>
+              <button 
+                onclick="shareContent('${escapeJs(product.name)}', 'Buy ${escapeJs(product.name)} at ₹${product.price} from bharat ka apnadukan!', window.location.href)"
+                class="absolute top-3 right-3 p-2 rounded-full bg-white/90 text-slate-900 shadow hover:scale-105 transition"
+                title="Share Product"
+              >
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Product Info -->
+            <div class="p-5 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-lg font-extrabold themed-text-primary leading-snug">${escapeHtml(product.name)}</h3>
+                <div class="text-xl font-extrabold themed-accent-text shrink-0">₹${product.price}</div>
+              </div>
+
+              <p class="text-xs sm:text-sm themed-text-secondary line-clamp-2">${escapeHtml(product.description)}</p>
+
+              <!-- Stock / Quantity Badge -->
+              <div class="flex items-center gap-2 text-xs font-semibold">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">
+                  Stock / Qty: ${escapeHtml(String(product.quantity))}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg themed-bg-secondary themed-text-secondary">
+                  Variety: ${escapeHtml(product.variety)}
+                </span>
+              </div>
+
+              <!-- Selectors: Size, Colour, Order Quantity -->
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t themed-border text-xs">
+                <div>
+                  <label class="block font-bold themed-text-secondary mb-1">Size</label>
+                  <select id="size-${domKey}" class="w-full p-2 rounded-xl themed-bg-primary border themed-border themed-text-primary font-semibold">
+                    ${sizeOptions}
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold themed-text-secondary mb-1">Colour</label>
+                  <select id="colour-${domKey}" class="w-full p-2 rounded-xl themed-bg-primary border themed-border themed-text-primary font-semibold">
+                    ${colourOptions}
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold themed-text-secondary mb-1">Qty</label>
+                  <input type="number" id="qty-${domKey}" value="1" min="1" max="99" class="w-full p-2 rounded-xl themed-bg-primary border themed-border themed-text-primary font-bold text-center" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Add to Bag & Direct Buy Now (WhatsApp + UPI QR) -->
+          <div class="p-5 pt-0 grid grid-cols-2 gap-2.5">
+            <button onclick="addProductToCart('${escapeJs(product.id)}', '${domKey}', false)" class="py-3 px-3 rounded-xl themed-card font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:opacity-80 transition">
+              <i data-lucide="plus-circle" class="w-4 h-4 themed-accent-text"></i> Add to Bag
+            </button>
+            <button onclick="addProductToCart('${escapeJs(product.id)}', '${domKey}', true)" class="py-3 px-3 rounded-xl themed-accent-bg font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow transition">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i> Buy Now
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 6. MEDIA & VIDEOS GALLERY (DYNAMICALLY SHOWS ALL REPO IMAGES & VIDEOS)
+    // =========================================================================
+    function renderMediaGallery() {
+      const grid = document.getElementById("media-gallery-grid");
+      if (!grid) return;
+
+      // Combine all product images + any product videos + any top-level media.json items
+      const mediaItems = [];
+
+      state.products.forEach(p => {
+        mediaItems.push({
+          title: p.name,
+          url: p.image,
+          type: "image",
+          description: `${p.variety} • ₹${p.price} — ${p.description}`
+        });
+        if (Array.isArray(p.media)) {
+          p.media.forEach(m => mediaItems.push(m));
+        }
+      });
+
+      state.extraMedia.forEach(m => mediaItems.push(m));
+
+      if (mediaItems.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 themed-card rounded-3xl">
+          <p class="font-bold themed-text-primary">No media files loaded yet.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = mediaItems.map(item => {
+        let mediaEmbed = "";
+        if (item.type === "video") {
+          mediaEmbed = `
+            <video controls preload="metadata" class="w-full aspect-video bg-black object-contain">
+              <source src="${escapeHtml(item.url)}" type="video/mp4">
+              Your browser does not support video playback.
+            </video>`;
+        } else if (item.type === "youtube") {
+          const embedUrl = item.url.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/");
+          mediaEmbed = `<iframe src="${escapeHtml(embedUrl)}" class="w-full aspect-video" frameborder="0" allowfullscreen></iframe>`;
+        } else {
+          mediaEmbed = `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.title)}" onerror="this.src='https://placehold.co/600x400/ea580c/ffffff?text=bharat+ka+apnadukan'" class="w-full aspect-[4/3] object-cover" />`;
+        }
+
+        return `
+          <div class="themed-card rounded-3xl overflow-hidden shadow-md flex flex-col justify-between">
+            <div>
+              <div class="bg-black/5 overflow-hidden">${mediaEmbed}</div>
+              <div class="p-5 space-y-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider themed-accent-text">${escapeHtml(item.type)}</span>
+                <h3 class="text-lg font-extrabold themed-text-primary">${escapeHtml(item.title)}</h3>
+                <p class="text-xs themed-text-secondary">${escapeHtml(item.description)}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button onclick="shareContent('${escapeJs(item.title)}', '${escapeJs(item.description)}', '${escapeJs(item.url)}')" class="text-xs font-bold themed-accent-text flex items-center gap-1.5 hover:underline">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Share Media
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. CART, UPI QR CODE GENERATOR (9692545966-s792@ybl) & WHATSAPP CHECKOUT
+    // =========================================================================
+    function addProductToCart(productId, domKey, openCheckoutImmediately) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const selectedSize = document.getElementById(`size-${domKey}`)?.value || product.sizes[0];
+      const selectedColour = document.getElementById(`colour-${domKey}`)?.value || product.colours[0];
+      const selectedQty = Math.max(1, parseInt(document.getElementById(`qty-${domKey}`)?.value || "1", 10));
+
+      const cartItem = {
+        cartKey: `${product.id}_${selectedSize}_${selectedColour}`,
+        id: product.id,
+        name: product.name,
+        variety: product.variety,
+        price: product.price,
+        size: selectedSize,
+        colour: selectedColour,
+        qty: selectedQty,
+        image: product.image
+      };
+
+      if (openCheckoutImmediately) {
+        // Put item in bag (or update quantity) and open Payment + WhatsApp modal immediately
+        const existingIndex = state.cart.findIndex(i => i.cartKey === cartItem.cartKey);
+        if (existingIndex > -1) {
+          state.cart[existingIndex].qty = selectedQty;
+        } else {
+          state.cart.push(cartItem);
+        }
+        saveCart();
+        openCheckoutModal();
+      } else {
+        const existingIndex = state.cart.findIndex(i => i.cartKey === cartItem.cartKey);
+        if (existingIndex > -1) {
+          state.cart[existingIndex].qty += selectedQty;
+        } else {
+          state.cart.push(cartItem);
+        }
+        saveCart();
+        showToast(`Added ${product.name} (${selectedSize}, ${selectedColour}) to your bag!`);
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem("bka_cart", JSON.stringify(state.cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById("cart-badge");
+      if (badge) badge.textContent = totalItems;
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveCart();
+      renderCheckoutModalContent();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      saveCart();
+      renderCheckoutModalContent();
+    }
+
+    function openCheckoutModal() {
+      // If cart is empty and products exist, pre-populate first product for convenience so customer can still scan QR or order
+      if (state.cart.length === 0 && state.products.length > 0) {
+        const p = state.products[0];
+        state.cart.push({
+          cartKey: `${p.id}_${p.sizes[0]}_${p.colours[0]}`,
+          id: p.id,
+          name: p.name,
+          variety: p.variety,
+          price: p.price,
+          size: p.sizes[0],
+          colour: p.colours[0],
+          qty: 1,
+          image: p.image
+        });
+        saveCart();
+      }
+      renderCheckoutModalContent();
+      document.getElementById("checkout-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkout-modal").classList.add("hidden");
+    }
+
+    function renderCheckoutModalContent() {
+      const listEl = document.getElementById("checkout-items-list");
+      const totalEl = document.getElementById("checkout-total-amount");
+      const qrContainer = document.getElementById("upi-qr-container");
+
+      let totalAmount = 0;
+
+      if (state.cart.length === 0) {
+        listEl.innerHTML = `<p class="text-sm themed-text-secondary py-3 text-center">Your bag is currently empty. Select a product to order.</p>`;
+      } else {
+        listEl.innerHTML = state.cart.map((item, idx) => {
+          const subtotal = item.price * item.qty;
+          totalAmount += subtotal;
+          return `
+            <div class="p-3 rounded-2xl themed-bg-primary border themed-border flex items-center justify-between gap-3 text-xs sm:text-sm">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                <div class="min-w-0">
+                  <div class="font-bold themed-text-primary truncate">${escapeHtml(item.name)}</div>
+                  <div class="text-xs themed-text-secondary">Variety: ${escapeHtml(item.variety)} | Size: ${escapeHtml(item.size)} | Colour: ${escapeHtml(item.colour)}</div>
+                  <div class="text-xs font-bold themed-accent-text">₹${item.price} × ${item.qty} = ₹${subtotal}</div>
+                </div>
+              </div>
+              <button onclick="removeCartItem(${idx})" class="text-rose-500 p-1.5 hover:bg-rose-50 rounded-lg" title="Remove">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      totalEl.textContent = `₹${totalAmount}`;
+
+      // Generate real scannable UPI QR Code for 9692545966-s792@ybl
+      qrContainer.innerHTML = "";
+      const upiUri = totalAmount > 0
+        ? `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(STORE_NAME)}&am=${totalAmount.toFixed(2)}&cu=INR`
+        : `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(STORE_NAME)}&cu=INR`;
+
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrContainer, {
+          text: upiUri,
+          width: 190,
+          height: 190,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=${encodeURIComponent(upiUri)}" alt="UPI QR Code ${UPI_ID}" class="mx-auto rounded-xl" />`;
+      }
+      lucide.createIcons();
+    }
+
+    /**
+     * Redirects customer directly to WhatsApp (9692545966) with ALL selected product details
+     */
+    function orderViaWhatsApp() {
+      const custName = document.getElementById("cust-name")?.value.trim() || "";
+      const custAddress = document.getElementById("cust-address")?.value.trim() || "";
+
+      if (state.cart.length === 0) {
+        showToast("Please select at least one product before ordering!");
+        return;
+      }
+
+      let total = 0;
+      const itemLines = state.cart.map((item, i) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `${i + 1}. *${item.name}*\n   • Variety: ${item.variety}\n   • Size: ${item.size}\n   • Colour: ${item.colour}\n   • Quantity: ${item.qty}\n   • Price: ₹${item.price} each (Subtotal: ₹${sub})`;
+      }).join("\n\n");
+
+      let message = `Namaste *bharat ka apnadukan*! 🛍️\nI would like to purchase and order the following product(s):\n\n${itemLines}\n\n*Total Order Amount:* ₹${total}\n*UPI ID Displayed:* ${UPI_ID}\n`;
+
+      if (custName) message += `*Customer Name:* ${custName}\n`;
+      if (custAddress) message += `*Delivery Address:* ${custAddress}\n`;
+
+      message += `\nPlease confirm my order availability and delivery details. Thank you!`;
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // 8. ARTICLES RENDERING & READER MODAL
+    // =========================================================================
+    function renderArticles() {
+      const homeGrid = document.getElementById("home-articles-grid");
+      const fullGrid = document.getElementById("articles-list-grid");
+
+      const cardsHTML = ARTICLES_DATA.map(art => `
+        <article class="themed-card rounded-3xl p-6 shadow-sm hover:shadow-lg transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2.5 py-1 rounded-full themed-accent-soft font-bold">${escapeHtml(art.tag)}</span>
+              <span class="themed-text-secondary">${escapeHtml(art.readTime)}</span>
+            </div>
+            <h3 class="text-lg font-extrabold themed-text-primary leading-snug">${escapeHtml(art.title)}</h3>
+            <p class="text-xs sm:text-sm themed-text-secondary leading-relaxed">${escapeHtml(art.summary)}</p>
+          </div>
+          <div class="pt-2 border-t themed-border flex items-center justify-between">
+            <button onclick="openArticleModal('${art.id}')" class="text-xs sm:text-sm font-bold themed-accent-text hover:underline">
+              Read Full Article &rarr;
+            </button>
+            <button onclick="shareContent('${escapeJs(art.title)}', '${escapeJs(art.summary)}', window.location.href)" class="p-2 rounded-lg themed-bg-secondary" title="Share Article">
+              <i data-lucide="share-2" class="w-4 h-4 themed-text-secondary"></i>
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      if (homeGrid) homeGrid.innerHTML = cardsHTML;
+      if (fullGrid) fullGrid.innerHTML = cardsHTML;
+    }
+
+    function openArticleModal(articleId) {
+      const art = ARTICLES_DATA.find(a => a.id === articleId);
+      if (!art) return;
+      state.activeArticle = art;
+      document.getElementById("modal-article-tag").textContent = art.tag;
+      document.getElementById("modal-article-title").textContent = art.title;
+      document.getElementById("modal-article-meta").textContent = `${art.date} • ${art.readTime} • bharat ka apnadukan`;
+      document.getElementById("modal-article-body").innerHTML = art.content.map(p => `<p>${escapeHtml(p)}</p>`).join("");
+      document.getElementById("article-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeArticleModal() {
+      stopTTS();
+      document.getElementById("article-modal").classList.add("hidden");
+    }
+
+    function speakModalArticle() {
+      if (!state.activeArticle) return;
+      const fullText = `${state.activeArticle.title}. ${state.activeArticle.content.join(" ")}`;
+      speakText(fullText);
+    }
+
+    function shareCurrentArticle() {
+      if (!state.activeArticle) return;
+      shareContent(state.activeArticle.title, state.activeArticle.summary, window.location.href);
+    }
+
+    // =========================================================================
+    // 9. NAVIGATION, MULTI-THEME, ZOOM, MULTI-LANGUAGE & TEXT-TO-SPEECH
+    // =========================================================================
+    function navigateTo(pageId) {
+      stopTTS();
+      state.currentPage = pageId;
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove("hidden");
+      } else {
+        document.getElementById("page-home").classList.remove("hidden");
+      }
+
+      // Highlight active desktop nav button
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add("themed-accent-soft", "themed-accent-text");
+        } else {
+          btn.classList.remove("themed-accent-soft", "themed-accent-text");
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      lucide.createIcons();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    // Multiple Colours Changing Mode
+    function setTheme(themeName) {
+      state.theme = themeName;
+      document.body.setAttribute("data-theme", themeName);
+      localStorage.setItem("bka_theme", themeName);
+      showToast(`Colour theme switched to ${themeName.charAt(0).toUpperCase() + themeName.slice(1)} mode!`);
+    }
+
+    // Zoom In / Zoom Out Feature
+    function adjustZoom(delta) {
+      state.zoom = Math.min(150, Math.max(80, state.zoom + delta));
+      applyZoom();
+    }
+
+    function resetZoom() {
+      state.zoom = 100;
+      applyZoom();
+    }
+
+    function applyZoom() {
+      document.documentElement.style.fontSize = `${(state.zoom / 100) * 16}px`;
+      const indicator = document.getElementById("zoom-indicator");
+      if (indicator) indicator.textContent = `${state.zoom}%`;
+      localStorage.setItem("bka_zoom", String(state.zoom));
+    }
+
+    // Multiple Languages Support Feature
+    function changeLanguage(langCode) {
+      state.lang = langCode;
+      localStorage.setItem("bka_lang", langCode);
+      const dict = TRANSLATIONS[langCode] || TRANSLATIONS.en;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+    }
+
+    // Text-to-Speech (TTS) Feature using Web Speech API
+    function speakCurrentPage() {
+      const visibleSection = document.querySelector(".page-section:not(.hidden)");
+      const text = visibleSection ? visibleSection.innerText : document.getElementById("main-readable-content").innerText;
+      speakText(text);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Text-to-Speech is not supported in this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text.slice(0, 3500));
+      const langMap = { en: "en-IN", hi: "hi-IN", or: "or-IN", bn: "bn-IN", ta: "ta-IN", te: "te-IN" };
+      utterance.lang = langMap[state.lang] || "en-IN";
+      utterance.rate = 0.98;
+
+      utterance.onstart = () => {
+        document.getElementById("tts-pause-btn").classList.remove("hidden");
+        document.getElementById("tts-stop-btn").classList.remove("hidden");
+      };
+      utterance.onend = () => {
+        document.getElementById("tts-pause-btn").classList.add("hidden");
+        document.getElementById("tts-stop-btn").classList.add("hidden");
+      };
+
+      window.speechSynthesis.speak(utterance);
+      showToast("Reading page aloud...");
+    }
+
+    function togglePauseTTS() {
+      if (!("speechSynthesis" in window)) return;
+      const btn = document.getElementById("tts-pause-btn");
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        btn.textContent = "Pause";
+      } else {
+        window.speechSynthesis.pause();
+        btn.textContent = "Resume";
+      }
+    }
+
+    function stopTTS() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.getElementById("tts-pause-btn")?.classList.add("hidden");
+      document.getElementById("tts-stop-btn")?.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 10. SOCIAL SHARE, CONTACT & FEEDBACK HANDLERS
+    // =========================================================================
+    function shareContent(title, text, url) {
+      state.sharePayload = { title, text, url };
+      if (navigator.share) {
+        navigator.share({ title, text, url }).catch(() => {});
+      } else {
+        const encodedText = encodeURIComponent(`${title} - ${text} ${url}`);
+        const encodedUrl = encodeURIComponent(url);
+        document.getElementById("share-preview-text").textContent = `${title}: ${text}`;
+        document.getElementById("share-wa-link").href = `https://wa.me/?text=${encodedText}`;
+        document.getElementById("share-tg-link").href = `https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(title)}`;
+        document.getElementById("share-fb-link").href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+        document.getElementById("share-tw-link").href = `https://twitter.com/intent/tweet?text=${encodedText}`;
+        document.getElementById("share-modal").classList.remove("hidden");
+      }
+    }
+
+    function copyShareUrl() {
+      copyText(state.sharePayload.url, "Share link copied!");
+      document.getElementById("share-modal").classList.add("hidden");
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("contact-name").value.trim();
+      const phone = document.getElementById("contact-phone").value.trim();
+      const subject = document.getElementById("contact-subject").value.trim() || "Website Inquiry";
+      const msg = document.getElementById("contact-message").value.trim();
+
+      const waText = `Namaste *bharat ka apnadukan*!\n*Subject:* ${subject}\n*Name:* ${name}\n*Contact:* ${phone}\n*Message:* ${msg}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function sendContactEmail() {
+      const name = document.getElementById("contact-name").value.trim();
+      const subject = document.getElementById("contact-subject").value.trim() || "Inquiry from bharat ka apnadukan";
+      const msg = document.getElementById("contact-message").value.trim();
+      const body = `Name: ${name}\n\n${msg}`;
+      window.location.href = `mailto:santoshkumarkhura71@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    // Feedback System
+    const DEFAULT_FEEDBACKS = [
+      { name: "Ananya Das", rating: 5, comment: "Super smooth experience! Scanned the UPI QR code and sent my product details on WhatsApp in seconds.", date: "2 days ago" },
+      { name: "Suresh Mohanty", rating: 5, comment: "Love the Odia and Hindi language options and the Read Page voice feature. Very helpful store!", date: "1 week ago" }
+    ];
+
+    function setRating(stars) {
+      state.selectedRating = stars;
+      const labels = ["", "1 / 5 Poor", "2 / 5 Fair", "3 / 5 Good", "4 / 5 Very Good", "5 / 5 Excellent"];
+      document.getElementById("rating-text").textContent = labels[stars];
+      document.querySelectorAll(".star-btn").forEach((btn, idx) => {
+        btn.className = idx < stars ? "star-btn text-2xl text-amber-400" : "star-btn text-2xl text-stone-400";
+      });
+    }
+
+    function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("fb-name").value.trim();
+      const comment = document.getElementById("fb-comment").value.trim();
+      const saved = JSON.parse(localStorage.getItem("bka_feedbacks") || "[]");
+      saved.unshift({ name, rating: state.selectedRating, comment, date: "Just now" });
+      localStorage.setItem("bka_feedbacks", JSON.stringify(saved));
+      e.target.reset();
+      setRating(5);
+      renderFeedbackList();
+      showToast("Thank you! Your feedback has been posted.");
+    }
+
+    function renderFeedbackList() {
+      const container = document.getElementById("feedback-list");
+      if (!container) return;
+      const saved = JSON.parse(localStorage.getItem("bka_feedbacks") || "[]");
+      const all = [...saved, ...DEFAULT_FEEDBACKS];
+      container.innerHTML = all.map(fb => `
+        <div class="themed-card rounded-2xl p-5 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div class="font-bold themed-text-primary">${escapeHtml(fb.name)}</div>
+            <span class="text-xs themed-text-secondary">${escapeHtml(fb.date)}</span>
+          </div>
+          <div class="text-amber-400 text-sm">${"★".repeat(fb.rating)}${"☆".repeat(5 - fb.rating)}</div>
+          <p class="text-sm themed-text-secondary">${escapeHtml(fb.comment)}</p>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 11. UTILITIES & INITIALIZATION
+    // =========================================================================
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || "Copied!");
+      } catch (err) {
+        showToast("Please copy manually: " + text);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const text = document.getElementById("toast-message");
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, '\\"');
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      // Restore saved preferences
+      document.body.setAttribute("data-theme", state.theme);
+      applyZoom();
+      const langSelect = document.getElementById("lang-select");
+      if (langSelect) langSelect.value = state.lang;
+      changeLanguage(state.lang);
+
+      // Initialize content
+      updateCartBadge();
+      renderArticles();
+      renderFeedbackList();
+      navigateTo("home");
+
+      // Fetch live products & media from your GitHub repository
+      fetchRepoData(false);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
