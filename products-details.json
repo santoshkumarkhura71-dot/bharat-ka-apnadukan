@@ -4,5 +4,10 @@
     "name": "photo frame",
     "size": "12x18 inch",
     "price": 499
+  },
+  {
+    "image":"product-2.jpg",
+    "name":"Vivo Y31 5g",
+    "price":27999
   }
-]
+]  
